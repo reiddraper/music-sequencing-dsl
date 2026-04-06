@@ -4,6 +4,7 @@ module Main (main) where
 
 import qualified Codec.Midi as Midi
 import Control.Monad (forM_)
+import Data.Foldable
 import Data.Interval (Extended (Finite), Interval, (<=..<), (<=..<=))
 import qualified Data.Map as Map
 import qualified Data.Map.Delta as Delta
@@ -150,7 +151,13 @@ main = do
             let pureGen = mkStdGen (floor t)
                 (randomVar :: Integer, _) = uniformR (0, floor $ endTime - t) pureGen
              in if (randomVar == 0) then (reversed t) else (composition t)
-      let notes = sample 1 endTime flange
+
+          average t =
+            foldl' (\acc t' -> acc <> composition t') mempty [t, t + 1 .. (t + (480 * 4))]
+          flicker c t =
+            let ticker = floor $ t / 120
+             in if even ticker then c t else mempty
+      let notes = sample 1 endTime $ flicker composition
 
       putStrLn "Ticks per beat: "
       print (Midi.timeDiv mi)

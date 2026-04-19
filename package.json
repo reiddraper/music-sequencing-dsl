@@ -1,0 +1,44 @@
+{
+  "name": "music-sequencing-dsl",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "tsc --noEmit && next build",
+    "start:web": "next start",
+    "start": "tsx ts/main.ts",
+    "test": "node --import tsx --test ts/property.test.ts",
+    "perf": "tsx ts/perf.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reiddraper/music-sequencing-dsl.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/reiddraper/music-sequencing-dsl/issues"
+  },
+  "homepage": "https://github.com/reiddraper/music-sequencing-dsl#readme",
+  "dependencies": {
+    "midi-file": "^1.2.4",
+    "next": "^16.2.2",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "smplr": "^0.20.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "@types/node": "^25.5.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "fast-check": "^4.6.0",
+    "postcss": "^8.5.9",
+    "tailwindcss": "^4.2.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}
